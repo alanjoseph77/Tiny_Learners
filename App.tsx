@@ -6,6 +6,7 @@ import {createAudioPlayer} from 'expo-audio';
 import Svg,{Path,Circle,Ellipse,Rect,Defs,LinearGradient,Stop,G,SvgXml,Text as SvgText} from 'react-native-svg';
 import {art} from './src/assets';
 import {originalMenuArt,originalWorldArt,originalChoiceArt} from './src/originalArt';
+import {originalControls} from './src/originalControls';
 import {worlds,toys,round,letters,words,icons,inks,Choice} from './src/content';
 type Page='splash'|'welcome'|'home'|'world'|'game'|'reward'|'shop'|'room'|'wardrobe'|'garden'|'album'|'settings';
 type Point={x:number;y:number};type Plot={kind:string;stage:number};type Save={awards:Record<string,number>;owned:string[];placed:Record<string,Point>;hat:string;plots:Plot[];voice:boolean};
@@ -148,9 +149,9 @@ const openParents=()=>{stop();setParentAnswer('');setParentError(false);setParen
 if(page==='splash'){bg=art.splash;body=<>{at([4,7,32,25],<View><Text style={{fontSize:width*.051,fontWeight:'900',color:'#246d9c',textShadowColor:'white',textShadowRadius:2}}>Tiny</Text><Text style={{fontSize:width*.051,fontWeight:'900',color:'#e37839'}}>Learners</Text><Text style={{color:'#526d56',fontWeight:'800',fontSize:width*.016}}>Little hands, big discoveries.</Text></View>)}{at([38,92,24,3],<View style={{flex:1,backgroundColor:'#70bc45',borderRadius:20,borderWidth:2,borderColor:'#fff9ee'}}/>)}{hot([0,0,100,100],'Continue',()=>nav('welcome'))}</>;}
 else if(page==='welcome'){bg=art.welcome;body=<View style={clay.absolute}><Text style={clay.title} adjustsFontSizeToFit numberOfLines={1}>Tiny Learners</Text><Text style={clay.subtitle}>Play and discover with Milo!</Text><Pressable accessibilityRole="button" accessibilityLabel="Play" onPress={()=>nav('home')} style={{position:'absolute',left:'48%',top:'46%',width:'30%',height:'35%',borderRadius:26}}/></View>;}
 else if(page==='home'){bg=art.menu;const ids=HOME_ORDER.slice(pg*4,pg*4+4);body=<View style={clay.absolute}>
- {navCircle([1.7,2,8.7,14.5],'⚙',openParents,'#ad7add')}
+ {at([1.7,2,8.7,14.5],<Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={openParents} style={{flex:1}}><Image source={{uri:originalControls.settings}} style={{width:'100%',height:'100%'}} resizeMode="contain" fadeDuration={0}/></Pressable>)}
  {pill([12,3,20,8],'★ '+stars+' · Star Shop',()=>nav('shop'))}
- {navCircle([89.6,2,8.7,14.5],'♟',openParents,'#79c9f4')}
+ {at([89.6,2,8.7,14.5],<Pressable accessibilityRole="button" accessibilityLabel="Parents" onPress={openParents} style={{flex:1}}><Image source={{uri:originalControls.parents}} style={{width:'100%',height:'100%'}} resizeMode="contain" fadeDuration={0}/></Pressable>)}
  {pill([2,84.89,20,8],'My Playroom',()=>nav('room'),'#b7e6f9')}
  {ids.map((n,k)=>at(pg===2?[51.5,22.11,26.6,54.67]:HOME_RECTS[k],<SceneCard label={WORLD_TITLES[n]} source={n===5?undefined:images[n]} artwork={originalWorldArt(n)} kind={n===6?'🎹':n===7?'🍎🥕':n===8?'🎨':worlds[n][1]} slot={n===1||n===0?0:n===3?1:n===2?2:k} fullArt={[1,2,3,4].includes(n)} onPress={()=>{setW(n);nav('world');}}/>,n))}
  {pg>0&&navCircle([31.76,45.74,5.8,10.31],'‹',()=>setPg(p=>p-1))}
