@@ -22,4 +22,5 @@ jobs:
       - run: node tests/art.cjs
       - run: node tests/hd-layout.cjs
       - run: node tests/picture-colouring.cjs
+      - run: node tests/little-mechanic.cjs
       - run: npx expo export --platform android --output-dir dist-android

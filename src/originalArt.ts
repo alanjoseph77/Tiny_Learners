@@ -102,3 +102,9 @@ export function originalChoiceArt(w:number,g:number,label:string,icon:string):st
  if(w===7){const ids={'bell pepper':'pepper','wet hands':'tap','rub hands':'scrub','dry hands':'towel','toothbrush':'brush','toothpaste':'paste','brush teeth':'teeth','spit out':'spit','sun hat':'hat','pyjamas':'pajamas'};const k=ids[l]||l;return ['apple','banana','orange','grapes','strawberry','carrot','broccoli','tomato','corn','pepper','eyes','ear','nose','mouth','hand','foot','tap','soap','scrub','rinse','towel','brush','paste','teeth','spit','umbrella','hat','coat','shoes','pajamas'].includes(k)?[lifeArt(k)]:[]}
  return [];
 }
+
+// Show the missing part on the large mechanic vehicle, then restore it on success.
+export function mechanicVehicleArt(label:string, repaired=false):string {
+ const ids:Record<string,string>={Car:'car',Bus:'bus',Train:'train',Sailboat:'boat',Aeroplane:'plane'};
+ return vehicleArt(ids[label]||'car',!repaired);
+}

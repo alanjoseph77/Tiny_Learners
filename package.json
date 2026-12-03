@@ -8,7 +8,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
-    "test": "node tests/content.cjs && node tests/art.cjs && node tests/hd-layout.cjs && node tests/picture-colouring.cjs"
+    "test": "node tests/content.cjs && node tests/art.cjs && node tests/hd-layout.cjs && node tests/picture-colouring.cjs && node tests/little-mechanic.cjs"
   },
   "dependencies": {
     "expo": "~54.0.0",
